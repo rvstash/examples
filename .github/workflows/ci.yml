@@ -27,5 +27,5 @@ jobs:
       - uses: rvstash/setup-ravenstash@14a0bab1ec431bd89f7b36866fd5ebb399e1d8c9 # v0.2.0
         with:
           # Keep equal to the version in the CI examples.
-          version: "0.21.0"
+          version: "0.22.0"
       - run: python3 scripts/check_rvs_commands.py
