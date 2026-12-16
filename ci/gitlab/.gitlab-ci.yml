@@ -35,7 +35,7 @@ npm-publish:
     GIT_STRATEGY: none
     RVS_WORKLOAD: wk_9h3kt6vz
   script:
-    - curl -fsSL https://ravenstash.com/install.sh | RVS_INSTALL_METHOD=portable RVS_INSTALL_VERSION=0.22.0 bash
+    - curl -fsSL https://ravenstash.com/install.sh | RVS_INSTALL_METHOD=portable RVS_INSTALL_VERSION=0.23.0 bash
     - export PATH="$HOME/.local/bin:$PATH"
     - rvs auth ci check
     - rvs art select acme/packages
