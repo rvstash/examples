@@ -73,7 +73,7 @@ The examples keep reading and publishing apart. Code that a job runs, such as bu
 - **Build and test jobs** run your code. The Python build needs `id-token: write` and a workload whose trust allows **read** access, to install build dependencies from Ravenstash; the npm example has no dependencies and gets no Ravenstash access at all.
 - **Publish jobs** download the built files and upload them with `--rvs-yes`, without running project code. They run in a `ravenstash-publish` environment with required reviewers (GitHub) or a protected environment (GitLab), and name a workload whose trust allows publishing only from that environment.
 
-In GitLab CI, the `id_tokens:` block hands the job its token as `RVS_OIDC_TOKEN`; its `aud` must be the audience shown on the trust. `rvs auth ci check` shows the account, trust, and access ceiling the job gets, or why it was refused.
+In GitLab CI, jobs extend the `.rvs` template of the [`setup-ravenstash` component](https://gitlab.com/ravenstash/setup-ravenstash), which hands the job its token as `RVS_OIDC_TOKEN` and runs `rvs auth ci check` before the script: it shows the account and workload the job signs in as, or why it was refused.
 
 Release workflows pin every action to a commit SHA and turn caches off, so nothing restored from another run reaches the job that publishes. Replace `FULL_COMMIT_SHA` with the commit of the `setup-ravenstash` release you use.
 
@@ -81,7 +81,7 @@ Without CI federation, store a personal access token or organization automation 
 
 Replace `acme/packages` and the workload references (`wk_...`) in the CI files with the exact target and workloads shown in Ravenstash. See the [GitHub Actions](https://docs.ravenstash.com/ci/github-actions/) and [GitLab CI/CD](https://docs.ravenstash.com/ci/gitlab-ci/) guides.
 
-CI jobs install an exact `rvs` version so a new CLI release cannot change a pipeline unannounced. The CLI is pre-1.0 and can change commands between minor releases; raise the version deliberately after reading the [changelog](https://github.com/rvstash/ravenstash-cli/blob/main/CHANGELOG.md). GitHub Actions use [`rvstash/setup-ravenstash`](https://github.com/rvstash/setup-ravenstash), pinned to a full commit SHA. GitLab jobs use the portable installer with `RVS_INSTALL_VERSION`.
+CI jobs install an exact `rvs` version so a new CLI release cannot change a pipeline unannounced. The CLI is pre-1.0 and can change commands between minor releases; raise the version deliberately after reading the [changelog](https://github.com/rvstash/ravenstash-cli/blob/main/CHANGELOG.md). GitHub Actions use [`rvstash/setup-ravenstash`](https://github.com/rvstash/setup-ravenstash), pinned to a full commit SHA. GitLab jobs use the [`ravenstash/setup-ravenstash`](https://gitlab.com/ravenstash/setup-ravenstash) CI/CD component, pinned to a release, with its `version` input.
 
 ## Generated endpoints
 
