@@ -34,7 +34,7 @@ jobs:
         with:
           enable-cache: false
       - name: Set up Ravenstash CLI
-        uses: rvstash/setup-ravenstash@FULL_COMMIT_SHA # v0.3.0
+        uses: rvstash/setup-ravenstash@FULL_COMMIT_SHA # v0.3.1
         with:
           version: "0.23.1"
           auth: oidc
@@ -64,7 +64,7 @@ jobs:
         with:
           enable-cache: false
       - name: Set up Ravenstash CLI
-        uses: rvstash/setup-ravenstash@FULL_COMMIT_SHA # v0.3.0
+        uses: rvstash/setup-ravenstash@FULL_COMMIT_SHA # v0.3.1
         with:
           version: "0.23.1"
           auth: oidc
