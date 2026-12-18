@@ -9,7 +9,13 @@ rvs npm pack --dry-run
 rvs npm publish
 ```
 
-The selected target determines the upload registry. `rvs` supplies a temporary credential and asks you to confirm the destination and package; no Ravenstash URL or token is stored in `package.json` or `.npmrc`.
+The selected target determines the upload registry. `rvs` supplies a temporary credential and asks you to confirm the destination and package; `rvs npm` and `rvs pnpm` commands store no Ravenstash URL or token in `package.json` or `.npmrc`. `rvs art native init` writes the registry to the project `.npmrc`, without a token, when you ask it to: run it once in your own copy of the project to pin it to your repository or mirror, so that everyone who installs it, and your CI, uses the same one.
+
+```bash
+rvs art native init
+```
+
+It shows the change and writes nothing until you confirm. Review it and commit the files it lists. This example commits no pin: a pin to the example's own repository would point at one you cannot read. In a pinned project, `rvs npm` and `rvs pnpm` install through the pin instead of your selection, and publish to it when the pin is a repository.
 
 pnpm works the same way through `rvs pnpm`:
 

@@ -12,7 +12,7 @@ stages: [test, publish]
 include:
   - component: $CI_SERVER_FQDN/ravenstash/setup-ravenstash/setup@0.1.0
     inputs:
-      version: "0.23.1"
+      version: "0.24.0"
       auth: oidc
       workload: wk_9h3kt6vz
 

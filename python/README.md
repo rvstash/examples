@@ -8,7 +8,13 @@ rvs uv build
 rvs uv publish
 ```
 
-`rvs uv publish` discovers the upload endpoint, supplies a temporary credential, and asks you to confirm the destination and files. It does not write a token or Ravenstash index URL into `pyproject.toml`.
+`rvs uv publish` discovers the upload endpoint, supplies a temporary credential, and asks you to confirm the destination and files. `rvs uv` commands write no token or Ravenstash index URL into `pyproject.toml`. `rvs art native init` writes the default index there, without a credential, when you ask it to: run it once in your own copy of the project to pin it to your repository or mirror, so that everyone who installs it, and your CI, uses the same one.
+
+```bash
+rvs art native init
+```
+
+It shows the change and writes nothing until you confirm. Review it and commit the files it lists. This example commits no pin: a pin to the example's own repository would point at one you cannot read. In a pinned project, `rvs uv` installs through the pin instead of your selection, and publishes to it when the pin is a repository. `rvs pip`, `rvs python -m build`, and `rvs twine` keep using your selection.
 
 Verify the exact version from a clean environment:
 
